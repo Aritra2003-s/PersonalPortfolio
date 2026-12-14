@@ -2,49 +2,32 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { ExternalLink, Code2, Shield, Layers, RefreshCw, Database, ChevronLeft, ChevronRight } from "lucide-react"
+import { ExternalLink, Shield, Sparkles, ChevronLeft, ChevronRight } from "lucide-react"
 import { GithubIcon } from "./Icons"
 import { cn } from "@/lib/utils"
-import petpujoImg from "../assets/petpujo.png"
 import ecobinImg from "../assets/ecobin.png"
-import ebookstoreImg from "../assets/ebookstore.jpg"
-import studentAnalyticsImg from "../assets/student_analytics.jpg"
+import supportproImg from "../assets/supportpro.jpg"
 
 const PROJECTS_PER_PAGE = 3
 
 const projects = [
   {
     id: 1,
-    title: "PETPUJO — Authentic Bengali Restaurant Management & Online Ordering System",
-    description: "Production-grade MERN & Socket.IO system featuring dual Customer Portal & Staff Workstation with real-time KDS, 5-step order tracking, and anti-tamper security.",
-    longDescription: "PETPUJO is a production-grade full-stack web application designed for authentic Bengali dining. Features a high-converting Customer Web Portal with dynamic menu discovery, online ordering, live 5-step order tracking, table reservations, and catering inquiries. Includes an Admin & Staff Workstation with real-time Kitchen Display System (KDS), inventory control, live order processing, table management, CMS, analytics, and RBAC permissions. Engine powered by Express, Socket.IO, MongoDB, and React with server-side price validation, automated ingredient stock guards, audit logging, and JWT security.",
-    image: petpujoImg,
-    tags: ["MongoDB", "Express.js", "React (Vite)", "Node.js", "Socket.IO", "Real-Time KDS", "Anti-Tamper Security"],
+    title: "SupportPro — AI-Powered Customer Support Management Platform",
+    description: "Full-stack MERN & Socket.IO support platform featuring AI-assisted ticket triage, SLA automation, real-time messaging, and role-based Admin, Agent, and Customer portals.",
+    longDescription: "SupportPro is a full-stack, AI-powered customer support and ticket management platform built with React 19, Vite 8, Redux Toolkit, Node.js, Express 5, and MongoDB. Features three dedicated workspaces (Admin Portal, Agent Workspace, Customer Portal), Table and Kanban ticket views, real-time Socket.IO updates and presence, OpenAI-powered ticket classification, sentiment analysis, summarization, and reply suggestions with human-in-the-loop approval, node-cron SLA monitoring and escalation, Recharts analytics with CSV/PDF exports, and enterprise security (JWT, RBAC, Joi, Helmet, rate limiting, HMAC-SHA256 webhooks, Swagger/OpenAPI 3.0).",
+    image: supportproImg,
+    tags: ["MongoDB", "Express 5", "React 19", "Node.js", "Socket.IO", "OpenAI SDK", "Redux Toolkit", "Tailwind CSS"],
     category: "Full-Stack (MERN)",
-    categoryIcon: Shield,
-    categoryColor: "from-accent-cyan to-accent-indigo",
-    liveUrl: "https://github.com/Aritra2003-s/Petpujo",
-    githubUrl: "https://github.com/Aritra2003-s/Petpujo",
+    categoryIcon: Sparkles,
+    categoryColor: "from-accent-indigo to-accent-cyan",
+    liveUrl: "https://support-pro-7rtf.vercel.app/",
+    githubUrl: "https://github.com/Aritra2003-s/SupportPro",
     featured: true,
-    metrics: { stack: "MERN", sync: "Socket.IO", security: "Anti-Tamper" },
+    metrics: { stack: "MERN + AI", realtime: "Socket.IO", portals: "3 Roles" },
   },
   {
     id: 2,
-    title: "Finova — Personal Finance Dashboard",
-    description: "React 19 dashboard with a minimalist cinematic design for real-time finance tracking, RBAC security, and centralized state management.",
-    longDescription: "Developed a React 19 dashboard with a minimalist cinematic aesthetic for real-time finance tracking. Features include a robust Role-Based Access Control (RBAC) system for secure Admin/Viewer data management, and Context API + useReducer for centralized state and advanced filtering.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
-    tags: ["React 19", "JavaScript", "RBAC System", "Context API", "useReducer", "Tailwind CSS"],
-    category: "React / Frontend",
-    categoryIcon: Code2,
-    categoryColor: "from-accent-indigo to-accent-cyan",
-    liveUrl: "https://github.com/Aritra2003-s/Financial-Dashboard",
-    githubUrl: "https://github.com/Aritra2003-s/Financial-Dashboard",
-    featured: true,
-    metrics: { framework: "React 19", security: "RBAC", state: "useReducer" },
-  },
-  {
-    id: 3,
     title: "EcoBin — Waste Management System",
     description: "Digitized municipal garbage collection with a multi-role ecosystem for citizens, drivers, and admins featuring real-time bin monitoring.",
     longDescription: "Digitized municipal garbage collection using a multi-role ecosystem for citizens, drivers, and admins. Built a real-time monitoring dashboard for tracking bin levels and centralized task assignments via JWT authentication with a high-contrast responsive UI.",
@@ -53,44 +36,14 @@ const projects = [
     category: "Full-Stack (MERN)",
     categoryIcon: Shield,
     categoryColor: "from-accent-cyan to-accent-emerald",
-    liveUrl: "https://github.com/Aritra2003-s/ECOBIN",
+    liveUrl: "https://ecobin-five.vercel.app/",
     githubUrl: "https://github.com/Aritra2003-s/ECOBIN",
     featured: true,
     metrics: { stack: "MERN", auth: "JWT", roles: "Multi-Role" },
   },
-  {
-    id: 4,
-    title: "Indian E-Bookstore Database & Retail Analytics",
-    description: "Production-style SQL analytics system modeling customer registration, book inventory, order workflows, customer segmentation, and BI KPI reporting.",
-    longDescription: "Designed a relational database & analytics engine modeling the complete lifecycle of an online bookstore in India. Combines SQL Database Engineering with Business Intelligence to support data-driven decisions across inventory, order processing, and revenue reporting.",
-    image: ebookstoreImg,
-    tags: ["SQL", "Relational DB", "Business Intelligence", "ETL & Analytics", "Data Modeling", "KPI Reporting"],
-    category: "SQL / Database & Analytics",
-    categoryIcon: Database,
-    categoryColor: "from-accent-indigo to-accent-emerald",
-    liveUrl: "https://github.com/Aritra2003-s/sql-bookstore-analytics",
-    githubUrl: "https://github.com/Aritra2003-s/sql-bookstore-analytics",
-    featured: true,
-    metrics: { domain: "Retail BI", engine: "SQL DB", analytics: "KPI Reports" },
-  },
-  {
-    id: 5,
-    title: "Student Exam Performance Analytics System",
-    description: "Enterprise-grade MySQL 8.0+ 3NF relational database architecture simulating academic performance, attendance tracking, and analytical BI insights.",
-    longDescription: "Engineered an enterprise-level Student Exam Performance Analytics System using MySQL 8.0+ with a fully Third Normal Form (3NF) relational database design. Eliminates redundancy, enforces strict referential integrity, and transforms raw academic data into actionable business intelligence reporting for educational institutions and EdTech platforms.",
-    image: studentAnalyticsImg,
-    tags: ["MySQL 8.0+", "3NF Relational DB", "SQL Analytics", "Business Intelligence", "Data Integrity", "Academic BI"],
-    category: "SQL / Database & Analytics",
-    categoryIcon: Database,
-    categoryColor: "from-accent-cyan to-accent-indigo",
-    liveUrl: "https://github.com/Aritra2003-s/SQL_Student-Exam-Performance-Analytics",
-    githubUrl: "https://github.com/Aritra2003-s/SQL_Student-Exam-Performance-Analytics",
-    featured: true,
-    metrics: { schema: "3NF Normal", engine: "MySQL 8.0+", analytics: "BI Reports" },
-  },
 ]
 
-const categories = ["All", "React / Frontend", "Full-Stack (MERN)", "SQL / Database & Analytics"]
+const categories = ["All", "Full-Stack (MERN)"]
 
 function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
   return (
@@ -121,6 +74,19 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
           </motion.div>
 
           <div className="absolute top-3 right-3 flex gap-2">
+            {project.liveUrl && project.liveUrl !== project.githubUrl && (
+              <motion.a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-lg bg-bg-card/90 backdrop-blur-md border border-border-primary/60 text-text-secondary hover:text-accent-cyan hover:border-accent-cyan/50 transition-all duration-200"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                aria-label="View live demo"
+              >
+                <ExternalLink className="w-4 h-4" />
+              </motion.a>
+            )}
             <motion.a
               href={project.githubUrl}
               target="_blank"
