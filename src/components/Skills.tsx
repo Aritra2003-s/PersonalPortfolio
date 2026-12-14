@@ -5,18 +5,18 @@ import { cn } from "@/lib/utils"
 
 const skillCategories = [
   {
-    category: "Full Stack & Web Dev",
+    category: "Full-Stack & Real-Time Web",
     icon: "💻",
     color: "from-accent-indigo to-accent-cyan",
     borderColor: "border-accent-indigo/30",
     skills: [
-      { name: "React.js", level: 90 },
-      { name: "Node.js", level: 88 },
-      { name: "Express.js", level: 88 },
-      { name: "MongoDB", level: 85 },
-      { name: "JavaScript (ES6+)", level: 92 },
-      { name: "HTML5 & CSS3", level: 95 },
-      { name: "RESTful APIs & JWT", level: 90 },
+      { name: "React 19 & Tailwind CSS", level: 92 },
+      { name: "Node.js & Express.js", level: 90 },
+      { name: "MongoDB & Mongoose", level: 88 },
+      { name: "Redux Toolkit & TypeScript", level: 85 },
+      { name: "Socket.IO (Real-Time)", level: 88 },
+      { name: "RESTful APIs, JWT & RBAC", level: 90 },
+      { name: "OpenAI SDK & AI Workflows", level: 85 },
     ],
   },
   {
@@ -25,27 +25,27 @@ const skillCategories = [
     color: "from-accent-cyan to-accent-emerald",
     borderColor: "border-accent-cyan/30",
     skills: [
+      { name: "JavaScript (ES6+)", level: 92 },
       { name: "Java", level: 85 },
       { name: "Python", level: 80 },
-      { name: "SQL", level: 85 },
-      { name: "DBMS", level: 90 },
-      { name: "Object-Oriented Programming (OOPS)", level: 92 },
-      { name: "Operating Systems", level: 85 },
-      { name: "Computer Networks", level: 82 },
+      { name: "SQL & Relational DB", level: 85 },
+      { name: "DBMS & Data Modeling", level: 90 },
+      { name: "Object-Oriented Programming", level: 92 },
+      { name: "OS & Computer Networks", level: 84 },
     ],
   },
   {
-    category: "Tools & Enterprise Systems",
+    category: "Tools, DevOps & Enterprise",
     icon: "🛠️",
     color: "from-accent-emerald to-accent-indigo",
     borderColor: "border-accent-emerald/30",
     skills: [
-      { name: "Git & GitHub", level: 90 },
-      { name: "VS Code & Vite", level: 95 },
+      { name: "Git, GitHub & Docker", level: 88 },
+      { name: "Vite, Postman & Swagger", level: 92 },
+      { name: "API Security (Helmet, Joi)", level: 86 },
       { name: "SAP (Material Flow & PR)", level: 85 },
       { name: "Microsoft Excel (Advanced Data)", level: 90 },
-      { name: "Stock & Inventory Tracking", level: 88 },
-      { name: "Supply Chain Operations", level: 82 },
+      { name: "Supply Chain & Inventory Ops", level: 86 },
     ],
   },
 ]
@@ -168,10 +168,10 @@ export function Skills() {
           transition={{ delay: 0.4, duration: 0.6, ease: [0.34, 1.56, 0.64, 1] }}
         >
           {[
-            { label: "Core CS", skills: ["DBMS", "OOPS", "Operating Systems", "Networks"] },
-            { label: "ERP Systems", skills: ["SAP Inwarding", "SAP Outwarding", "PR Raising", "Stock Tracking"] },
-            { label: "Data & Ops", skills: ["MS Excel", "Data Analysis", "Discrepancy Audit", "Procurement"] },
-            { label: "Soft Skills", skills: ["Problem Solving", "Communication", "Adaptability", "Vendor Coordination"] },
+            { label: "Frontend & UI", skills: ["React 19", "Tailwind CSS", "Redux Toolkit", "Recharts"] },
+            { label: "Backend & AI", skills: ["Node.js / Express", "Socket.IO", "OpenAI SDK", "Swagger / OpenAPI"] },
+            { label: "DevOps & Security", skills: ["Docker", "JWT & RBAC", "Joi & Zod", "Git & GitHub"] },
+            { label: "ERP & Operations", skills: ["SAP (MM / PR)", "MS Excel", "Stock Tracking", "Vendor Ops"] },
           ].map((cat, index) => (
             <motion.div
               key={cat.label}
