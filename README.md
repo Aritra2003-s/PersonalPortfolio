@@ -2,8 +2,6 @@
 
 A high-performance, modern personal portfolio website built for **Aritra Sarkar** (Full Stack MERN Developer & Computer Science Engineer). Featuring interactive 3D WebGL visuals, smooth Lenis scrolling, Framer Motion animations, a responsive Bento-style project grid, an interactive Resume viewer, and direct WhatsApp enquiry integration.
 
-![Portfolio Preview](src/assets/profile.jpg)
-
 ---
 
 ## ✨ Features
